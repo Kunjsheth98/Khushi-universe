@@ -1,0 +1,401 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Khushiverse</title>
+
+<style>
+html,body{
+margin:0;
+overflow:hidden;
+background:#120a2a;
+font-family:system-ui;
+touch-action:none;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+}
+
+.message{
+position:fixed;
+top:45%;
+width:100%;
+text-align:center;
+color:white;
+font-size:22px;
+opacity:0;
+transition:1.5s;
+pointer-events:none;
+}
+
+.final{
+font-size:26px;
+line-height:1.6;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<div id="msg" class="message"></div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4c9d4d4f64.mp3">
+</audio>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+const msg=document.getElementById("msg");
+const music=document.getElementById("music");
+
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+let stars=[];
+let particles=[];
+let phase=0;
+let startTime=Date.now();
+
+class Star{
+constructor(x,y){
+this.x=x;
+this.y=y;
+this.vx=(Math.random()-0.5)*0.3;
+this.vy=(Math.random()-0.5)*0.3;
+this.size=Math.random()*2+1;
+this.alpha=Math.random();
+}
+update(){
+this.x+=this.vx;
+this.y+=this.vy;
+}
+draw(){
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fillStyle=`rgba(255,255,255,${this.alpha})`;
+ctx.fill();
+}
+}
+
+function createStar(x,y){
+for(let i=0;i<3;i++){
+stars.push(new Star(
+x+(Math.random()-0.5)*20,
+y+(Math.random()-0.5)*20
+));
+}
+}
+
+canvas.addEventListener("pointerdown",e=>{
+music.play().catch(()=>{});
+createStar(e.clientX,e.clientY);
+});
+
+canvas.addEventListener("pointermove",e=>{
+if(e.pressure>0 || e.buttons){
+createStar(e.clientX,e.clientY);
+}
+});
+
+function showMessage(text,time=4000){
+msg.innerHTML=text;
+msg.style.opacity=1;
+setTimeout(()=>msg.style.opacity=0,time);
+}
+
+/* --- KHUSHI CONSTELLATION --- */
+const khushiShape=[
+[0.2,0.5],[0.2,0.3],[0.2,0.7],
+[0.35,0.3],[0.35,0.5],[0.35,0.7],
+[0.5,0.3],[0.5,0.7],
+[0.65,0.3],[0.65,0.5],[0.65,0.7],
+[0.8,0.3],[0.8,0.5],[0.8,0.7]
+];
+
+function formKhushi(){
+stars=[];
+khushiShape.forEach(p=>{
+stars.push(new Star(
+canvas.width*p[0],
+canvas.height*p[1]
+));
+});
+}
+
+/* --- FINAL HEART --- */
+function formHeart(){
+stars=[];
+for(let t=0;t<Math.PI*2;t+=0.1){
+let x=16*Math.pow(Math.sin(t),3);
+let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+stars.push(new Star(
+canvas.width/2+x*10,
+canvas.height/2-y*10
+));
+}
+}
+
+/* --- DRAW LOOP --- */
+function animate(){
+
+ctx.fillStyle="rgba(18,10,42,0.25)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+stars.forEach(s=>{
+s.update();
+s.draw();
+});
+
+let elapsed=(Date.now()-startTime)/1000;
+
+/* timeline events */
+if(elapsed>4 && phase===0){
+showMessage("Some universes begin quietly…");
+phase=1;
+}
+
+if(elapsed>12 && phase===1){
+showMessage("Your touch creates stars.");
+phase=2;
+}
+
+if(elapsed>25 && phase===2){
+formKhushi();
+showMessage("The universe already knew your name…");
+phase=3;
+}
+
+if(elapsed>45 && phase===3){
+formHeart();
+msg.classList.add("final");
+showMessage(`
+In every universe.<br>
+In every lifetime.<br>
+In every version of existence…<br><br>
+I still find you.<br><br>
+❤️ Happy 24th Birthday Khushi ❤️<br>
+-- Kunj
+`,15000);
+phase=4;
+}
+
+requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Khushiverse</title>
+
+<style>
+html,body{
+margin:0;
+overflow:hidden;
+background:#120a2a;
+font-family:system-ui;
+touch-action:none;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+}
+
+.message{
+position:fixed;
+top:45%;
+width:100%;
+text-align:center;
+color:white;
+font-size:22px;
+opacity:0;
+transition:1.5s;
+pointer-events:none;
+}
+
+.final{
+font-size:26px;
+line-height:1.6;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<div id="msg" class="message"></div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4c9d4d4f64.mp3">
+</audio>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+const msg=document.getElementById("msg");
+const music=document.getElementById("music");
+
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+let stars=[];
+let particles=[];
+let phase=0;
+let startTime=Date.now();
+
+class Star{
+constructor(x,y){
+this.x=x;
+this.y=y;
+this.vx=(Math.random()-0.5)*0.3;
+this.vy=(Math.random()-0.5)*0.3;
+this.size=Math.random()*2+1;
+this.alpha=Math.random();
+}
+update(){
+this.x+=this.vx;
+this.y+=this.vy;
+}
+draw(){
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fillStyle=`rgba(255,255,255,${this.alpha})`;
+ctx.fill();
+}
+}
+
+function createStar(x,y){
+for(let i=0;i<3;i++){
+stars.push(new Star(
+x+(Math.random()-0.5)*20,
+y+(Math.random()-0.5)*20
+));
+}
+}
+
+canvas.addEventListener("pointerdown",e=>{
+music.play().catch(()=>{});
+createStar(e.clientX,e.clientY);
+});
+
+canvas.addEventListener("pointermove",e=>{
+if(e.pressure>0 || e.buttons){
+createStar(e.clientX,e.clientY);
+}
+});
+
+function showMessage(text,time=4000){
+msg.innerHTML=text;
+msg.style.opacity=1;
+setTimeout(()=>msg.style.opacity=0,time);
+}
+
+/* --- KHUSHI CONSTELLATION --- */
+const khushiShape=[
+[0.2,0.5],[0.2,0.3],[0.2,0.7],
+[0.35,0.3],[0.35,0.5],[0.35,0.7],
+[0.5,0.3],[0.5,0.7],
+[0.65,0.3],[0.65,0.5],[0.65,0.7],
+[0.8,0.3],[0.8,0.5],[0.8,0.7]
+];
+
+function formKhushi(){
+stars=[];
+khushiShape.forEach(p=>{
+stars.push(new Star(
+canvas.width*p[0],
+canvas.height*p[1]
+));
+});
+}
+
+/* --- FINAL HEART --- */
+function formHeart(){
+stars=[];
+for(let t=0;t<Math.PI*2;t+=0.1){
+let x=16*Math.pow(Math.sin(t),3);
+let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+stars.push(new Star(
+canvas.width/2+x*10,
+canvas.height/2-y*10
+));
+}
+}
+
+/* --- DRAW LOOP --- */
+function animate(){
+
+ctx.fillStyle="rgba(18,10,42,0.25)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+stars.forEach(s=>{
+s.update();
+s.draw();
+});
+
+let elapsed=(Date.now()-startTime)/1000;
+
+/* timeline events */
+if(elapsed>4 && phase===0){
+showMessage("Some universes begin quietly…");
+phase=1;
+}
+
+if(elapsed>12 && phase===1){
+showMessage("Your touch creates stars.");
+phase=2;
+}
+
+if(elapsed>25 && phase===2){
+formKhushi();
+showMessage("The universe already knew your name…");
+phase=3;
+}
+
+if(elapsed>45 && phase===3){
+formHeart();
+msg.classList.add("final");
+showMessage(`
+In every universe.<br>
+In every lifetime.<br>
+In every version of existence…<br><br>
+I still find you.<br><br>
+❤️ Happy 24th Birthday Khushi ❤️<br>
+— Kunj
+`,15000);
+phase=4;
+}
+
+requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
